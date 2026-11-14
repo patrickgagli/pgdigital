@@ -1,0 +1,7 @@
+{
+	"python.terminal.useEnvFile": true,
+	"workbench.externalUriOpeners": {
+		"http://*": "simpleBrowser.open",
+		"https://*": "simpleBrowser.open"
+	}
+}
