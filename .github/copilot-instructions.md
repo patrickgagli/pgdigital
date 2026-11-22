@@ -24,7 +24,7 @@
 - Put responsive fixes in `css/responsive.css`. Mobile uses fullPage responsive mode below 768px; account for the fixed header and normal-flow mobile footer.
 - Use local assets under `img/` where practical. Verify that every new local `src` or `href` target exists.
 - Do not load duplicate versions of libraries. Use Bootstrap Icons for interface icons.
-- Keep repository documentation links aligned with existing files. Product and design docs are under `docs/Analyse Conception/`; Scrum docs are under `docs/Agile Scrum/`. `Tasks.md` and `PRD.md` in the analysis folder are the current product-planning references.
+- Keep repository documentation links aligned with existing files. Documentation currently lives directly under `docs/` (there are no `Analyse Conception/`, `Agile Scrum/`, or `Extra/` subfolders). Use `docs/PRD.md`, `docs/Tasks.md`, and `docs/Roadmap.md` as the current product-planning references; audit findings are recorded in `Tasks.md`, and there are no separate Audit or Scrum backlog files.
 
 ## Validation
 

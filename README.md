@@ -76,15 +76,19 @@ After deployment, check that the canonical page and sitemap return HTTP 200, val
 
 ## Documentation
 
-- [Product Requirements Document](docs/Analyse%20Conception/PRD.md)
-- [Requirements analysis](docs/Analyse%20Conception/Analyse%20des%20besoins.md)
-- [Specifications](docs/Analyse%20Conception/Cahier%20des%20charges.md)
-- [UX/UI design](docs/Analyse%20Conception/UX-UI.md)
-- [Data and process modeling](docs/Analyse%20Conception/Mod%C3%A9lisation.md)
-- [Project tasks and validation status](docs/Analyse%20Conception/Tasks.md)
-- [Product backlog](docs/Agile%20Scrum/Scrum%20Product%20Backlog.md)
-- [Sprint backlog](docs/Agile%20Scrum/Scrum%20Sprint%20Backlog.md)
-- [Roadmap](docs/Agile%20Scrum/Roadmap.md)
+- [Product Requirements Document](docs/PRD.md)
+- [Requirements analysis](docs/Analyse%20des%20besoins.md)
+- [Specifications](docs/Cahier%20des%20charges.md)
+- [Architecture](docs/Architecture.md)
+- [Business domains](docs/Domaines%20metier.md)
+- [UX/UI design](docs/UX-UI.md)
+- [Data and process modeling](docs/Mod%C3%A9lisation.md)
+- [Project structure](docs/Structure.md)
+- [Project tasks, audit findings, and validation status](docs/Tasks.md)
+- [Roadmap](docs/Roadmap.md)
+- [Web3Forms configuration guide](docs/Api%20Web3Forms.md)
+- [Google Search Console guide](docs/Google%20Search%20Console.md)
+- [Project notes](docs/Notes.md)
 
 ## Current Limitations
 

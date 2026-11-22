@@ -13,7 +13,7 @@
 | Approche de livraison | Dépôt de fichiers statiques; Agile / Scrum |
 | Public visé | Recruteurs, responsables techniques, clients potentiels et mainteneurs du dépôt |
 | Mise en production | GitHub Pages; MVP après environ 12 semaines |
-| Documents associés | [Analyse des besoins](Analyse%20des%20besoins.md), [Architecture](Architecture.md), [Cahier des charges](Cahier%20des%20charges.md), [Audit](Audit.md), [Tasks](Tasks.md) |
+| Documents associés | [Analyse des besoins](Analyse%20des%20besoins.md), [Architecture](Architecture.md), [Cahier des charges](Cahier%20des%20charges.md), [Tasks et suivi de l’audit](Tasks.md) |
 
 > Ce PRD décrit le produit constaté dans le dépôt et les résultats attendus connus. Il ne vaut pas approbation formelle, engagement de livraison ni remplacement du backlog. Les constats d’audit et les travaux proposés sont identifiés comme tels et ne sont pas présentés comme des fonctionnalités déjà acquises.
 
@@ -46,10 +46,10 @@ Le produit sert de présence en ligne à Patrick G. et doit rendre son orientati
 | --- | --- | --- |
 | Le dépôt contient une page statique avec six sections, des fichiers JSON de contenu et un formulaire. | Code et documentation du dépôt | État constaté au 2026-10-26 |
 | Les notes du projet recensent des pratiques, étapes de cycle de vie et outils DevOps à titre de référence. | [Notes](Notes.md) | Notes générales; elles ne prouvent ni l’expérience du propriétaire ni les outils qu’il maîtrise |
-| Les six ancres et les principaux parcours visuels ont été parcourus aux dimensions consignées. | [Audit](Audit.md) | Audit ponctuel du site publié et du code local; pas une certification |
-| Le parcours Contact présente des cas où une réponse d’échec peut être annoncée comme un succès et où le chargement des JSON retarde l’initialisation. | [Audit](Audit.md), constats F01–F02 | À corriger et à retester |
-| Brouillon et file locale peuvent conserver des données personnelles sans expiration ni commande d’effacement visible. | [Audit](Audit.md), constat S02 | Politique à définir; aucun avis juridique réalisé |
-| Des obstacles d’accessibilité et des dépendances anciennes sont relevés. | [Audit](Audit.md), constats S01, U01–U03 | Audit limité; ni test d’intrusion ni certification WCAG |
+| Les six ancres et les principaux parcours visuels ont été parcourus aux dimensions consignées. | [Tasks — suivi de l’audit](Tasks.md) | Audit ponctuel du site publié et du code local; pas une certification |
+| Le parcours Contact présente des cas où une réponse d’échec peut être annoncée comme un succès et où le chargement des JSON retarde l’initialisation. | [Tasks — constats F01–F02](Tasks.md) | À corriger et à retester |
+| Brouillon et file locale peuvent conserver des données personnelles sans expiration ni commande d’effacement visible. | [Tasks — constat S02](Tasks.md) | Politique à définir; aucun avis juridique réalisé |
+| Des obstacles d’accessibilité et des dépendances anciennes sont relevés. | [Tasks — constats S01 et U01–U03](Tasks.md) | Audit limité; ni test d’intrusion ni certification WCAG |
 
 ### Conséquences si les besoins ne sont pas satisfaits
 

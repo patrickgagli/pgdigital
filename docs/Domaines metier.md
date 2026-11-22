@@ -9,7 +9,7 @@
 | Statut | Cartographie de travail, à valider par le propriétaire |
 | Version | 0.2 |
 | Date de mise à jour | 2026-11-17 |
-| Documents associés | [Analyse des besoins](Analyse%20des%20besoins.md), [PRD](PRD.md), [Architecture](Architecture.md), [Notes](../Extra/Notes.md) |
+| Documents associés | [Analyse des besoins](Analyse%20des%20besoins.md), [PRD](PRD.md), [Architecture](Architecture.md), [Notes](Notes.md) |
 
 > Cette cartographie porte sur les responsabilités métier du portfolio et de sa maintenance. Elle ne décrit pas l’organisation professionnelle de Patrick ni ne confirme son expérience ou sa maîtrise des domaines DevOps cités dans les contenus. Les fonctions « actuelles » sont celles documentées dans le dépôt; les évolutions souhaitées restent des cibles à réaliser ou à valider.
 

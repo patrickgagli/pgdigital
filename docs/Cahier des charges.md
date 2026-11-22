@@ -136,7 +136,7 @@ node --check js/cookie_consent.js
 npx --yes html-validate@latest index.html
 ```
 
-Les contrôles JavaScript et HTML sont documentés dans le suivi du projet. Les vérifications navigateur et d’audit sont ponctuelles; leurs résultats ne certifient pas l’état de chaque révision ou de la production. Consulter [Tasks.md](Tasks.md) et [Audit.md](Audit.md), puis revalider les résultats sur la révision livrée.
+Les contrôles JavaScript et HTML sont documentés dans le suivi du projet. Les vérifications navigateur et d’audit sont ponctuelles; leurs résultats ne certifient pas l’état de chaque révision ou de la production. Consulter [Tasks.md](Tasks.md), qui contient aussi le suivi de l’audit, puis revalider les résultats sur la révision livrée.
 
 ### Contrôles manuels à compléter
 
@@ -174,7 +174,7 @@ Toute modification du périmètre, du formulaire, des données conservées ou de
 | --- | --- |
 | [Analyse des besoins](Analyse%20des%20besoins.md) | Objectifs, profils utilisateurs, besoins et exigences. |
 | [Architecture](Architecture.md) | Composants, flux, stockage et décisions architecturales constatées. |
-| [README](../../README.md) | Fonctionnalités, validation, déploiement et limitations documentés du dépôt. |
+| [README](../README.md) | Fonctionnalités, validation, déploiement et limitations documentés du dépôt. |
 | [Modélisation](Modélisation.md) | Document associé; contenu non repris ici. |
 | [UX-UI](UX-UI.md) | Document associé; contenu non repris ici. |
 

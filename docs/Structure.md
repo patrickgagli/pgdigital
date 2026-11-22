@@ -7,8 +7,8 @@
 | Nom du projet | PGDigital — portfolio statique |
 | Commanditaire | Patrick G. |
 | Équipes propriétaires répertoriées | Product, Engineering et Design |
-| Date de mise à jour | 2026-10-20 |
-| Version | 1.0 |
+| Date de mise à jour | 2026-11-22 |
+| Version | 1.1 |
 | Auteur | Patrick G. |
 
 ## 1. Objectif et périmètre
@@ -65,7 +65,7 @@ Les documents disponibles ne permettent pas d’attribuer un responsable final (
 
 Les documents de référence ne précisent pas d’instance de gouvernance, de cadence de réunion, de canal officiel, de processus d’escalade ni de décideur par domaine. Ces éléments restent à définir par les équipes propriétaires.
 
-Le dépôt distingue les documents de conception, de planification et les documents Scrum. Les décisions, validations et changements importants devraient être consignés dans les documents de suivi concernés et reflétés dans les documents techniques lorsqu’ils modifient le fonctionnement du site.
+La documentation est centralisée directement sous `docs/`, sans sous-dossiers par discipline. Le PRD, le suivi des tâches (qui inclut les constats d’audit) et la roadmap sont les références actuelles de planification; aucun fichier séparé de backlog Scrum ou d’audit n’est présent. Les décisions, validations et changements importants devraient être consignés dans les documents concernés et reflétés dans les documents techniques lorsqu’ils modifient le fonctionnement du site.
 
 | Sujet à définir | État |
 | --- | --- |
@@ -113,10 +113,10 @@ Bootstrap, fullPage.js, Owl Carousel, jQuery, jquery.inview, scrolloverflow et A
 | Espace | Usage connu | Remarque |
 | --- | --- | --- |
 | Dépôt du projet | Code du site, ressources et documentation. | Hébergement du dépôt et règles d’accès à confirmer. |
-| `docs/Analyse Conception/` | Documents d’analyse, architecture, structure et conception. | Références de conception. |
-| `docs/Agile Scrum/` | Documents de planification et de suivi Scrum. | Responsables et cadence à confirmer. |
-| `docs/Extra/` | Ressources complémentaires du projet. | Convention de classement à préciser si nécessaire. |
-| `docs/tasks.md` | État vérifié et prochain travail du projet, selon la structure technique. | Vérifier la mise à jour lors des changements importants. |
+| `docs/PRD.md` | Objectifs produit, exigences et critères d’acceptation. | Document de travail; validation formelle à confirmer. |
+| `docs/Tasks.md` | État observable, tâches ouvertes, constats d’audit et vérifications réalisées. | Actualiser lors des changements importants. |
+| `docs/Roadmap.md` | Phases et initiatives proposées, sans calendrier approuvé. | Revalider selon l’état des tâches et les décisions du propriétaire. |
+| `docs/` | Analyses, architecture, conception, guides et notes du projet. | Les documents sont actuellement à plat dans ce dossier. |
 | GitHub Pages | Publication prévue du site statique. | Procédure exacte et responsable de publication à confirmer. |
 
 ## 9. Arborescence du projet
@@ -149,14 +149,22 @@ pgdigital/
 │   └── random/
 ├── fonts/
 └── docs/
-    ├── structure.md
-    ├── tasks.md
-    ├── Analyse Conception/
-    ├── Agile Scrum/
-    └── Extra/
+    ├── Analyse des besoins.md
+    ├── Api Web3Forms.md
+    ├── Architecture.md
+    ├── Cahier des charges.md
+    ├── Domaines metier.md
+    ├── Google Search Console.md
+    ├── Modélisation.md
+    ├── Notes.md
+    ├── PRD.md
+    ├── Roadmap.md
+    ├── Structure.md
+    ├── Tasks.md
+    └── UX-UI.md
 ```
 
-Les sous-dossiers de `docs/Analyse Conception/` comprennent notamment les documents d’analyse des besoins, d’architecture, de cahier des charges, de structure, de modélisation et d’UX/UI. Les fichiers et sous-dossiers peuvent évoluer; cette arborescence est un repère et non une liste exhaustive.
+Les fichiers listés correspondent à l’organisation actuelle du dépôt; mettre à jour cette arborescence et les liens concernés si la documentation est déplacée ou renommée.
 
 ## 10. Invariants et éléments non intégrés
 
@@ -198,3 +206,4 @@ Les sous-dossiers de `docs/Analyse Conception/` comprennent notamment les docume
 | Version | Date | Auteur | Modifications |
 | --- | --- | --- | --- |
 | 1.0 | 2026-10-20 | Patrick G. |  |
+| 1.1 | 2026-11-22 | Copilot | Mise à jour de l’arborescence et des références de documentation selon les fichiers présents dans `docs/`. |

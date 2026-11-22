@@ -83,7 +83,7 @@ Lorsqu'une fonctionnalité est ajoutée ou retirée, mettre à jour dans la mêm
 
 ## Suivi de l'audit du 2026-10-20
 
-Les éléments cochés ci-dessous correspondent aux contrôles effectivement réalisés dans le périmètre et l'environnement décrits dans [Audit.md](Audit.md). Ils ne valent pas certification, test exhaustif ni validation de la production au-delà des observations consignées.
+Les éléments cochés ci-dessous correspondent aux contrôles et observations du suivi de l'audit présenté dans ce document. Ils ne valent pas certification, test exhaustif ni validation de la production au-delà des observations consignées.
 
 ### Résultats et contrôles réalisés
 

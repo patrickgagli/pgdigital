@@ -6,13 +6,13 @@
 | --- | --- |
 | Produit | PGDigital — portfolio statique |
 | Équipes propriétaires répertoriées | Product, Engineering et Design |
-| Date de mise à jour | 2026-11-10 |
-| Version | 1.1 |
-| Références | [Product Backlog](Scrum%20Product%20Backlog.md), [Sprint Backlog](Scrum%20Sprint%20Backlog.md), [PRD](../Analyse%20Conception/PRD.md) |
+| Date de mise à jour | 2026-11-22 |
+| Version | 1.2 |
+| Références | [PRD](PRD.md), [Tasks](Tasks.md) |
 
 ## 1. Contexte et vision
 
-PGDigital est un portfolio statique à page unique, publié sur GitHub Pages. Le suivi dans [Tasks.md](../Analyse%20Conception/Tasks.md) indique que les six sections, la navigation, les carrousels, les contenus JSON et le formulaire de contact sont déjà implémentés. Il distingue les fonctionnalités présentes dans le code de leur validation complète sur tous les navigateurs.
+PGDigital est un portfolio statique à page unique, publié sur GitHub Pages. Le suivi dans [Tasks.md](Tasks.md) indique que les six sections, la navigation, les carrousels, les contenus JSON et le formulaire de contact sont déjà implémentés. Il distingue les fonctionnalités présentes dans le code de leur validation complète sur tous les navigateurs.
 
 L’audit du 20 octobre 2026 relève des risques prioritaires dans la fiabilité et la confidentialité du contact, l’accessibilité et l’état des dépendances. Il a porté sur le code local et le site publié pour la révision `391b302`. Les constats doivent donc être vérifiés sur la révision ciblée avant de les considérer comme des défauts encore présents ou de planifier leur correction.
 
@@ -29,7 +29,7 @@ Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et les donné
 | OBJ-03 | Améliorer l’accessibilité. | Contraste WCAG AA visé : 4,5:1 pour le texte courant et 3:1 pour le grand texte et les éléments concernés; parcours clavier et lecteur d’écran vérifiés. | Audit U01–U02; tests couvrant les thèmes, états de focus et contrôles. |
 | OBJ-04 | Réduire le poids des images actives. | Réduction initiale visée d’au moins 50 % des 1 065 272 octets d’images actives, sans dégradation nette à densité ×2. | Audit P01; comparaison des ressources avant/après et vérification visuelle. |
 | OBJ-05 | Améliorer les performances sans régression. | Cibles au 75e percentile : LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1; ce sont des objectifs, pas des résultats mesurés. | Audit P02; mesures reproductibles avant/après et données de terrain si disponibles. |
-| OBJ-06 | Préserver les parcours et le déploiement existants. | Six ancres, menus, carrousels, formulaire et repli statique demeurent vérifiés; le site ne nécessite pas de build. | [Tasks.md](../Analyse%20Conception/Tasks.md), audit et contrôles manuels. |
+| OBJ-06 | Préserver les parcours et le déploiement existants. | Six ancres, menus, carrousels, formulaire et repli statique demeurent vérifiés; le site ne nécessite pas de build. | [Tasks.md](Tasks.md), audit et contrôles manuels. |
 | OBJ-07 | Clarifier le positionnement DevOps et étayer les compétences. | Profil, compétences et études de cas validés par le propriétaire; aucune affirmation ni réalisation non confirmée n’est publiée. | PRD FR-014 à FR-016; validation éditoriale et revue des autorisations. |
 
 ## 3. Principes, horizon et limites
@@ -51,7 +51,7 @@ Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et les donné
 | 2 — Contact et confidentialité | À planifier après revalidation | Rendre la soumission, la sauvegarde et la reprise des messages honnêtes et fiables. | F01, F02, F03, S02; vérifier M01 et le destinataire de secours. | Cas d’acceptation du contact réussis, sans succès erroné, fuite dans l’URL ni perte silencieuse. |
 | 3 — Sécurité des dépendances et accessibilité | À planifier | Réduire les risques de maintenance et les obstacles d’accès. | S01, U01 et U02; analyser S03 selon les limites de l’hébergement. | Versions inventoriées et validées; parcours clavier, lecteur d’écran et contrastes vérifiés. |
 | 4 — Résilience, performance et visibilité | À planifier | Améliorer le chargement, le mouvement, les médias et la présentation du portfolio. | S03, P01, P02, U03 et U04; maintenir les métadonnées SEO existantes et évaluer les métadonnées sociales encore absentes. | Mesures comparatives documentées; expérience sans régression; contenu validé. |
-| Transversal — Contrôles de livraison | À chaque livraison | Vérifier les fonctionnalités, le repli et l’état de production. | Contrôles automatisés existants et scénarios manuels non cochés de [Tasks.md](../Analyse%20Conception/Tasks.md). | Résultats de recette et anomalies restantes consignés. |
+| Transversal — Contrôles de livraison | À chaque livraison | Vérifier les fonctionnalités, le repli et l’état de production. | Contrôles automatisés existants et scénarios manuels non cochés de [Tasks.md](Tasks.md). | Résultats de recette et anomalies restantes consignés. |
 
 ## 5. Détail des phases
 
@@ -63,7 +63,7 @@ Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et les donné
 | Initiative | Résultat attendu | Priorité |
 | --- | --- | --- |
 | Vérifier les écarts entre l’audit `391b302` et la révision ciblée. | Chaque constat d’audit porte un statut actuel et une preuve, ou est retiré du backlog avec justification. | Préalable |
-| Comparer les tâches cochées et non cochées dans [Tasks.md](../Analyse%20Conception/Tasks.md) à l’état actuel. | Fonctionnalités livrées, vérifications manuelles et travaux restant à faire sont distingués. | Préalable |
+| Comparer les tâches cochées et non cochées dans [Tasks.md](Tasks.md) à l’état actuel. | Fonctionnalités livrées, vérifications manuelles et travaux restant à faire sont distingués. | Préalable |
 | Reconfirmer les paramètres et le destinataire du formulaire sans divulguer de clé. | Configuration réelle, secours `mailto:` et documentation sont cohérents. | P1 |
 
 ### Phase 1 — Valider le positionnement et les preuves
@@ -143,19 +143,20 @@ Les valeurs initiales sont celles mesurées dans l’audit, et non une mesure ga
 - **Équipes propriétaires répertoriées :** Product, Engineering et Design.
 - **Responsable de la roadmap, décideurs, capacité et cadence de revue :** à confirmer.
 - Réviser la roadmap lorsque les constats d’audit sont revalidés, qu’un critère est satisfait ou qu’une dépendance change.
-- Ne déclarer une initiative terminée qu’avec une preuve de recette; mettre à jour simultanément les statuts dans [Tasks.md](../Analyse%20Conception/Tasks.md) et le backlog.
+- Ne déclarer une initiative terminée qu’avec une preuve de recette; mettre à jour les statuts dans [Tasks.md](Tasks.md) et les objectifs ou exigences concernés dans [PRD.md](PRD.md).
 
 | Date de revue | Changement | Motif |
 | --- | --- | --- |
 | 2026-10-20 | Création des phases à partir du suivi des tâches et de l’audit du 20 octobre 2026; aucune date de livraison assignée. | Distinguer les fonctionnalités déjà livrées, les constats à revalider et les travaux à planifier. |
 | 2026-11-10 | Repositionnement selon le PRD 1.2; ajout du lot de validation éditoriale et correction des références de backlog. | Aligner les objectifs sans présenter les études de cas ou le positionnement DevOps comme déjà implémentés. |
+| 2026-11-22 | Mise à jour des références vers les documents réellement présents sous `docs/`. | Retirer les liens vers les sous-dossiers et backlogs inexistants. |
 
 ## 9. Documents liés et validation
 
 | Document | Utilisation |
 | --- | --- |
-| [Product Backlog](Scrum%20Product%20Backlog.md) | Éléments ordonnés et critères d’acceptation. |
-| [Sprint Backlog](Scrum%20Sprint%20Backlog.md) | Proposition de périmètre à confirmer lors de la planification. |
+| [PRD](PRD.md) | Objectifs produit, exigences et critères d’acceptation. |
+| [Tasks](Tasks.md) | État observable, tâches ouvertes, constats d’audit et vérifications réalisées. |
 
 | Validateur | Rôle | Statut |
 | --- | --- | --- |
