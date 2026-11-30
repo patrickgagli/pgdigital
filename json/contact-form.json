@@ -10,7 +10,7 @@
     },
     "messages": {
         "sending": "Envoi en cours…",
-        "success": "Merci ! Votre message a bien été envoyé, une réponse vous parviendra rapidement.",
+        "success": "Votre message a été bien envoyé",
         "queued": "Envoi impossible pour le moment. Votre message est conservé et sera renvoyé automatiquement dès le retour de la connexion.",
         "flushed": "Vos messages en attente viennent d'être envoyés.",
         "draftRestored": "Un brouillon de message a été restauré.",

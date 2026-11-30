@@ -3,8 +3,12 @@
 
 /* Theme preference */
 function getDarkModePreference() {
-    const preference = localStorage.getItem('dark-mode');
-    return preference === 'dark' ? 'dark' : 'light';
+    try {
+        const preference = localStorage.getItem('dark-mode');
+        return preference === 'dark' ? 'dark' : 'light';
+    } catch (error) {
+        return 'light';
+    }
 }
 
 function updateDarkModeToggle(theme) {
@@ -17,7 +21,11 @@ function updateDarkModeToggle(theme) {
     darkModeToggle.setAttribute('aria-pressed', String(isDark));
     darkModeToggle.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
     darkModeToggle.setAttribute('title', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
-    darkModeToggle.innerHTML = `<i class="bi ${isDark ? 'bi-sun' : 'bi-moon-stars'}" aria-hidden="true"></i>`;
+    darkModeToggle.replaceChildren();
+    const icon = document.createElement('i');
+    icon.className = `bi ${isDark ? 'bi-sun' : 'bi-moon-stars'}`;
+    icon.setAttribute('aria-hidden', 'true');
+    darkModeToggle.appendChild(icon);
 }
 
 function applyDarkModePreference() {
@@ -31,7 +39,11 @@ function toggleDarkMode() {
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
     document.documentElement.setAttribute('data-bs-theme', newTheme);
-    localStorage.setItem('dark-mode', newTheme);
+    try {
+        localStorage.setItem('dark-mode', newTheme);
+    } catch (error) {
+        /* La préférence reste active pour la session en cours. */
+    }
     updateDarkModeToggle(newTheme);
 }
 

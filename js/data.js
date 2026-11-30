@@ -10,11 +10,29 @@
         if (typeof window.fetch !== 'function') {
             return Promise.reject(new Error('fetch indisponible'));
         }
-        return window.fetch(url, { cache: 'no-cache' }).then(function(response) {
+        var controller = typeof window.AbortController === 'function'
+            ? new window.AbortController()
+            : null;
+        var timeout = controller
+            ? window.setTimeout(function() { controller.abort(); }, 8000)
+            : null;
+        return window.fetch(url, {
+            cache: 'no-cache',
+            signal: controller ? controller.signal : undefined
+        }).then(function(response) {
             if (!response.ok) {
                 throw new Error('Réponse ' + response.status + ' pour ' + url);
             }
             return response.json();
+        }).finally(function() {
+            if (timeout) {
+                window.clearTimeout(timeout);
+            }
+        }).catch(function(error) {
+            if (error && error.name === 'AbortError') {
+                throw new Error('Délai dépassé pour ' + url);
+            }
+            throw error;
         });
     }
 

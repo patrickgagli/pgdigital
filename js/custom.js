@@ -45,6 +45,9 @@
     };
 
     $(document).ready(function() {
+        window.setTimeout(function() {
+            $('.preloader').fadeOut();
+        }, 5000);
         $(window).on('load', function() {
             $('.preloader').fadeOut();
             $('.animated-row').each(function() {
@@ -266,7 +269,7 @@
     var defaultFormConfig = {
         endpoint: '',
         accessKey: '',
-        recipient: 'patrickgagli@yahoo.co.uk',
+        recipient: 'patrickgagli@gmail.com',
         subjectPrefix: 'Demande de contact de',
         storage: {
             draftKey: 'pgdigital:contact:draft',
@@ -275,11 +278,15 @@
         },
         messages: {
             sending: 'Envoi en cours…',
-            success: 'Merci ! Votre message a bien été envoyé.',
+            success: 'Votre message a été bien envoyé',
             queued: 'Envoi impossible pour le moment. Votre message est conservé et sera renvoyé automatiquement.',
             flushed: 'Vos messages en attente viennent d\'être envoyés.',
             draftRestored: 'Un brouillon de message a été restauré.',
-            mailto: 'Ouverture de votre application de messagerie…'
+            mailto: 'Ouverture de votre application de messagerie…',
+            failed: 'L’envoi a échoué et le message n’a pas pu être conservé. Vous pouvez utiliser le lien de messagerie.',
+            storageUnavailable: 'Le stockage local est indisponible. Vous pouvez utiliser le lien de messagerie.',
+            queueFull: 'La file locale est pleine. Copiez ou envoyez votre message autrement avant de réessayer.',
+            queueEmpty: 'Votre message n’a pas été conservé.'
         }
     };
 
@@ -295,15 +302,17 @@
         write: function(key, value) {
             try {
                 window.localStorage.setItem(key, JSON.stringify(value));
+                return true;
             } catch (error) {
-                /* stockage indisponible ou saturé */
+                return false;
             }
         },
         remove: function(key) {
             try {
                 window.localStorage.removeItem(key);
+                return true;
             } catch (error) {
-                /* stockage indisponible */
+                return false;
             }
         }
     };
@@ -370,18 +379,55 @@
             if (typeof window.fetch !== 'function') {
                 return Promise.reject(new Error('fetch indisponible'));
             }
+            var controller = typeof window.AbortController === 'function'
+                ? new window.AbortController()
+                : null;
+            var timeout = controller
+                ? window.setTimeout(function() { controller.abort(); }, 15000)
+                : null;
             return window.fetch(settings.endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                signal: controller ? controller.signal : undefined
             }).then(function(response) {
-                if (!response.ok) {
-                    throw new Error('Réponse ' + response.status);
+                return response.json().catch(function() {
+                    return null;
+                }).then(function(body) {
+                    var error = null;
+                    if (!response.ok) {
+                        error = new Error('Réponse ' + response.status);
+                        error.status = response.status;
+                        error.retryable = response.status === 429 ||
+                            response.status >= 500;
+                        throw error;
+                    }
+                    if (!body || body.success !== true) {
+                        error = new Error('Réponse métier non confirmée');
+                        error.status = response.status;
+                        error.retryable = false;
+                        throw error;
+                    }
+                    return body;
+                });
+            }).finally(function() {
+                if (timeout) {
+                    window.clearTimeout(timeout);
                 }
-                return response;
+            }).catch(function(error) {
+                if (error && error.name === 'AbortError') {
+                    var timeoutError = new Error('Délai dépassé');
+                    timeoutError.retryable = true;
+                    throw timeoutError;
+                }
+                if (!error || typeof error.retryable !== 'boolean') {
+                    error = error || new Error('Erreur réseau');
+                    error.retryable = true;
+                }
+                throw error;
             });
         }
 
@@ -390,8 +436,11 @@
             if (!Array.isArray(outbox)) {
                 outbox = [];
             }
+            if (outbox.length >= settings.storage.maxQueued) {
+                return false;
+            }
             outbox.push(payload);
-            storage.write(settings.storage.outboxKey, outbox.slice(-settings.storage.maxQueued));
+            return storage.write(settings.storage.outboxKey, outbox.slice(-settings.storage.maxQueued));
         }
 
         function flushOutbox(notify) {
@@ -413,8 +462,14 @@
                     remaining.shift();
                     storage.write(settings.storage.outboxKey, remaining);
                     return sendNext();
-                }, function() {
-                    /* la file est conservée pour une prochaine tentative */
+                }, function(error) {
+                    if (error && error.retryable) {
+                        /* la file est conservée pour une prochaine tentative */
+                        return;
+                    }
+                    remaining.shift();
+                    storage.write(settings.storage.outboxKey, remaining);
+                    return sendNext();
                 });
             };
             sendNext();
@@ -440,7 +495,9 @@
         $form.on('input change', 'input, textarea', function() {
             var values = collect();
             if (hasContent(values)) {
-                storage.write(settings.storage.draftKey, values);
+                if (!storage.write(settings.storage.draftKey, values)) {
+                    setStatus(settings.messages.storageUnavailable, 'error');
+                }
             } else {
                 storage.remove(settings.storage.draftKey);
             }
@@ -451,7 +508,6 @@
 
             // Champ piège invisible : rempli uniquement par les robots.
             if ($.trim($form.find('[name="company"]').val() || '')) {
-                setStatus(settings.messages.success, 'success');
                 return;
             }
 
@@ -473,11 +529,26 @@
             setStatus(settings.messages.sending);
             post(payload).then(function() {
                 $form[0].reset();
-                storage.remove(settings.storage.draftKey);
-                setStatus(settings.messages.success, 'success');
-            }, function() {
-                queue(payload);
-                setStatus(settings.messages.queued, 'error');
+                if (storage.remove(settings.storage.draftKey)) {
+                    setStatus(settings.messages.success, 'success');
+                } else {
+                    setStatus('Message accepté par le fournisseur, mais le brouillon local n’a pas pu être effacé.', 'error');
+                }
+            }, function(error) {
+                if (error && error.retryable) {
+                    if (queue(payload)) {
+                        setStatus(settings.messages.queued, 'error');
+                    } else {
+                        var outbox = storage.read(settings.storage.outboxKey, []);
+                        if (Array.isArray(outbox) && outbox.length >= settings.storage.maxQueued) {
+                            setStatus(settings.messages.queueFull, 'error');
+                        } else {
+                            setStatus(settings.messages.storageUnavailable, 'error');
+                        }
+                    }
+                } else {
+                    setStatus(settings.messages.failed, 'error');
+                }
             }).then(function() {
                 setBusy(false);
             });

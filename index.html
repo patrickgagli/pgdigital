@@ -8,7 +8,7 @@
     <meta name="author" content="Patrick Gagli">
     <meta name="keywords" content="web, web developer, development, full stack, application web, développeur applications web, développeur site internet, Patrick Gagli, site web, site internet, django, python, javascript, html, css, bootstrap, alpine.js, htmx, api, rest, sql">
     <meta name="description" content="Site vitrine de mes services et projets digitaux - PGDigital">
-    <meta name="google-site-verification" content="aJF9X8A7fNN0Xo9LKMy1j9VIaedmON145mwNIe1Aqyc" />
+    <meta name="google-site-verification" content="aJF9X8A7fNN0Xo9LKMy1j9VIaedmON145mwNIe1Aqyc">
 
     <title>Home | PGDigital</title>
 
@@ -70,6 +70,8 @@
 
 <body>
 
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
     <div id="video">
 
             <!-- Preloader -->
@@ -108,13 +110,14 @@
             </header><!-- /Header -->
 
             <!-- Page Content -->
+            <main id="main-content">
             <div id="fullpage" class="fullpage-default">
 
                 <!-- Hero  Section -->
                 <div id="hero" class="section animated-row" data-section="slide01">
                     <div class="section-inner">
                         <div class="welcome-box">
-                            <span 
+                            <h1 
                                 x-data="{
                                     text: 'PGDigital PORTFOLIO',
                                     display: '',
@@ -131,7 +134,7 @@
                                 class="welcome-first animate"
                                 data-animate="fadeInUp"
                                 x-text="display"
-                            ></span>
+                            >PGDigital PORTFOLIO</h1>
                             <p class="animate" data-animate="fadeInUp">
                                 Développement Web Full Stack
                                 <br>
@@ -139,7 +142,7 @@
                                 <br>
                                 Utilisation des dernières technologies front-end &amp; back-end.
                             </p>
-                            <div class="scroll-down next-section animate" data-animate="fadeInUp"><img src="img/mouse-scroll.png" alt=""><span>Défiler vers le bas</span></div>
+                            <button type="button" class="scroll-down next-section animate" data-animate="fadeInUp" aria-label="Défiler vers la section suivante"><img src="img/mouse-scroll.png" alt="" aria-hidden="true"><span>Défiler vers le bas</span></button>
                         </div>
                     </div>
                 </div><!-- /Hero  Section -->
@@ -440,7 +443,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-6 animate" data-animate="fadeInUp">
-                                            <form id="contactForm">
+                                            <form id="contactForm" action="mailto:patrickgagli@gmail.com" method="post" enctype="text/plain">
                                                 <div class="input-field d-flex gap-2">
                                                     <input type="text" class="form-control" name="last_name" id="last_name" autocomplete="family-name" required placeholder="Votre Nom" aria-label="Votre nom">
                                                     <input type="text" class="form-control" name="first_name" id="first_name" autocomplete="given-name" required placeholder="Votre Prénom" aria-label="Votre prénom">
@@ -466,16 +469,13 @@
                     </div>
                 </div><!-- /CTA Section -->
 
-            </div><!-- /Page Content -->
+            </div><!-- /fullpage -->
+            </main><!-- /Page Content -->
 
             <!-- Side Socials Icons -->
             <div id="social-icons">
                 <div class="text-right">
-                    <ul class="social-icons">
-                        <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter"><i class="bi bi-twitter" aria-hidden="true"></i></a></li>
-                        <li><a href="https://reddit.com" target="_blank" rel="noopener noreferrer" title="Reddit" aria-label="Reddit"><i class="bi bi-reddit" aria-hidden="true"></i></a></li>
-                        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" title="Github" aria-label="Github"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-                    </ul>
+                    <ul class="social-icons"></ul>
                 </div>
             </div><!-- /Side Socials Icons -->
 

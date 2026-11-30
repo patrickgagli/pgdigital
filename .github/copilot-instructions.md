@@ -2,29 +2,38 @@
 
 ## Project shape
 
-- This is a static, single-page portfolio deployed on GitHub Pages. The product direction is a DevOps portfolio, but the current visible content remains mostly a generalist web-development portfolio; do not present that repositioning as complete.
+- This is a static, French-language, single-page portfolio deployed on GitHub Pages. The product direction is a DevOps portfolio, but the current visible content remains mostly a generalist web-development portfolio. Do not present the repositioning, owner experience, or tool mastery as complete unless that evidence is added and validated.
 - There is no build step, package manifest, test runner, or application backend.
 - `index.html` is the application entry point and contains all page sections and content.
 - `css/style.css` owns the base visual design. `css/responsive.css` owns viewport-specific overrides.
 - `js/custom.js` owns active page behavior: fullPage navigation, Owl Carousel setup, animation triggers, the mobile menu, and contact-form handling.
-- `js/data.js` loads JSON content and form configuration before `js/custom.js` initializes the page.
+- `js/data.js` loads JSON content and form configuration.
 - `js/scripts.js` owns the persistent light/dark theme toggle.
 - Files such as `bootstrap.min.*`, `fullpage.min.js`, `owl.carousel.min.js`, and `jquery.js` are vendored dependencies. Do not edit minified vendor files.
-- Alpine.js is used for the hero typing effect. The contact form posts JSON to the endpoint configured in `json/contact-form.json` and falls back to a prefilled `mailto:` URL when remote submission is not configured or available. The JSON configuration is public client-side data; never copy its access key into documentation or treat it as a server secret.
+- Alpine.js provides the hero typing effect.
+- Bootstrap Icons are used for interface icons; preserve the existing Bootstrap/jQuery/fullPage/Owl/Alpine patterns.
+- `json/site-data.json` supplies facts, services, skills, tools, contact details, and social links. `index.html` supplies the static fallback when JSON cannot be loaded.
+- `json/contact-form.json` supplies public client-side Web3Forms configuration. The form posts JSON, saves drafts and failed submissions in `localStorage`, retries queued submissions when connectivity returns, and falls back to `mailto:` when remote submission is not configured. Treat the access key as public configuration, never as a server secret or credential to document.
 - `js/cookie_consent.js` and `css/cookie_consent.css` are deferred experiments, not active features; do not document them as integrated without adding the required markup and server API.
-- For DevOps-profile content, publish only owner-validated experience, skills, projects, results, and permissions. Distinguish professional experience, personal/training projects, and learning; do not invent case studies or imply tool mastery from a tool list.
-- Keep approved portfolio content synchronized between `json/site-data.json` and the static fallback in `index.html`. The current social JSON is empty, but generic social links remain in the static fallback and are tracked as unfinished work.
+- Keep approved portfolio content synchronized between `json/site-data.json` and the static fallback in `index.html`.
+- The JSON social list is currently empty; generic social links remain in the static fallback and must not be presented as owner profiles.
+- For DevOps content, publish only owner-validated experience, skills, projects, results, and permissions. Distinguish professional experience, personal/training projects, and learning. Do not invent case studies or infer mastery from a tool list.
 
 ## Editing conventions
 
 - Keep changes framework-free and compatible with direct `index.html` loading. Do not introduce a build tool for a small change.
-- Prefer the existing Bootstrap, Bootstrap Icons, jQuery, fullPage.js, Owl Carousel, Alpine.js, and CSS patterns.
 - Keep each `data-section`, fullPage anchor, navigation `data-menuanchor`, and navigation `href` synchronized. There are currently six anchors: `slide01` through `slide06`.
 - Preserve French UI copy and UTF-8 accents. Provide useful `alt`, `aria-label`, and form status semantics when changing visible controls.
-- Put responsive fixes in `css/responsive.css`. Mobile uses fullPage responsive mode below 768px; account for the fixed header and normal-flow mobile footer.
+- Put responsive fixes in `css/responsive.css`. Mobile uses fullPage responsive mode below 768 px; account for the fixed header and normal-flow mobile footer.
 - Use local assets under `img/` where practical. Verify that every new local `src` or `href` target exists.
 - Do not load duplicate versions of libraries. Use Bootstrap Icons for interface icons.
-- Keep repository documentation links aligned with existing files. Documentation currently lives directly under `docs/` (there are no `Analyse Conception/`, `Agile Scrum/`, or `Extra/` subfolders). Use `docs/PRD.md`, `docs/Tasks.md`, and `docs/Roadmap.md` as the current product-planning references; audit findings are recorded in `Tasks.md`, and there are no separate Audit or Scrum backlog files.
+- When changing contact behavior, account for draft/queue storage, the honeypot, native validation, `mailto:` fallback, online retry, and accessible status messages. Do not claim delivery from HTTP 200 alone when the provider's business-success response has not been validated.
+- Documentation is grouped under `docs/Analyse Conception/`, `docs/Agile Scrum/`, and `docs/Extra/`. Keep planning links aligned with the files that actually exist.
+  - Product planning: `docs/Analyse Conception/PRD.md`, `docs/Analyse Conception/Tasks.md`, and `docs/Analyse Conception/Roadmap.md`.
+  - Requirements and design: files under `docs/Analyse Conception/`.
+  - Agile planning: files under `docs/Agile Scrum/`.
+  - Integration and operational notes: files under `docs/Extra/`.
+- Update the relevant documentation and `docs/Analyse Conception/Tasks.md` together when implementation status or public behavior changes.
 
 ## Validation
 

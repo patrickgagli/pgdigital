@@ -442,6 +442,7 @@ a#logo {
 .welcome-first{
   font-size: 32px;
   display: block;
+  margin: 0 0 10px;
   text-transform: uppercase;
   font-weight: 300;
   line-height: 1.2;
@@ -452,6 +453,39 @@ a#logo {
   width:100%;
   margin:0 auto 30px;
   color: #fff;
+}
+.skip-link {
+  background: #fff;
+  color: #151515;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  position: fixed;
+  top: -5rem;
+  z-index: 10000;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.scroll-down {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-block;
+  padding: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .preloader-bounce {
+    display: none;
+  }
 }
 .welcome-title {
   font-weight: 700;
@@ -808,6 +842,12 @@ textarea.form-control {
 }
 .contact-section .btn {
   width:100%;
+}
+#form-messages.text-success {
+  color: #14532d !important;
+  background-color: #dcfce7;
+  border-radius: 6px;
+  padding: 10px 12px;
 }
 .contact-box {
   text-align:left;
