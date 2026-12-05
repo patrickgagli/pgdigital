@@ -152,7 +152,7 @@ video {
 .section-inner {
   padding:20px 30px 0;
 }
-.fp-scrollable {
+.section:not([data-section="slide06"]) .fp-scrollable {
   height:calc(100vh - 200px) !important;
 }
 #fp-nav ul li a span {
@@ -848,6 +848,14 @@ textarea.form-control {
   background-color: #dcfce7;
   border-radius: 6px;
   padding: 10px 12px;
+}
+.site-footer {
+  margin-top: 24px;
+  padding: 12px 0;
+  text-align: center;
+}
+.site-footer p {
+  margin: 0;
 }
 .contact-box {
   text-align:left;

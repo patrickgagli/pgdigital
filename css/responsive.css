@@ -7,7 +7,7 @@
 @media only screen and (min-width: 768px) and (min-height: 601px) {
 	.section[data-section="slide06"] .section-inner {
 		padding-top: 120px;
-		padding-bottom: 80px;
+		padding-bottom: 24px;
 	}
 }
 @media only screen and (max-width: 1440px) {
@@ -260,15 +260,6 @@
 		padding-top: 24px;
 		padding-bottom: 12px;
 		justify-content: flex-start;
-	}
-	footer.fixed-bottom {
-		position: static !important;
-		margin-top: 0 !important;
-		padding: 12px 0;
-		text-align: center;
-	}
-	footer.fixed-bottom p {
-		margin: 0;
 	}
 	#social-icons {
 		display: none;
@@ -673,13 +664,6 @@
 	}
 	#social-icons {
 		display: none;
-	}
-	footer.fixed-bottom {
-		position: static !important;
-		padding: 12px 0;
-	}
-	footer.fixed-bottom p {
-		margin: 0;
 	}
 }
 @media only screen and (max-width: 320px) {

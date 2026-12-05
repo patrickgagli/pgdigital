@@ -9,11 +9,11 @@ Ce document suit l'état observable du dépôt. Une case terminée correspond à
 | Nom du projet | PGDigital — portfolio statique |
 | Commanditaire | Patrick G. |
 | Équipes propriétaires répertoriées | Product, Engineering et Design |
-| Date de mise à jour | 2026-11-10 |
-| Version | 1.1 |
+| Date de mise à jour | 2026-12-05 |
+| Version | 1.2 |
 | Auteur | Patrick G. |
 
-Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et ses données visibles restent actuellement généralistes; les tâches éditoriales ci-dessous sont ouvertes et ne signifient pas que les compétences ou projets ont déjà été confirmés.
+Le PRD 1.2 repositionne le produit comme portfolio DevOps. L'accueil et le profil reflètent ce rôle, tandis que les autres contenus restent majoritairement généralistes ; les tâches éditoriales ci-dessous restent ouvertes.
 
 ## Livré
 - [x] Créer les six sections Accueil, À propos, Services, Compétences, Outils et Contact.
@@ -28,6 +28,7 @@ Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et ses donné
 - [x] Ajouter la validation native et l'envoi `mailto:` du formulaire de contact.
 - [x] Ajouter les libellés accessibles, l'autocomplétion et le statut du formulaire.
 - [x] Corriger le flux mobile de la section Contact et du pied de page.
+- [x] Placer le pied de page après le formulaire dans la section Contact et laisser son contenu défiler aux petites hauteurs d'écran.
 - [x] Adapter la hauteur des sections au contenu et empêcher le header fixe de les recouvrir sur mobile.
 - [x] Uniformiser l'espace supérieur des sections mobiles sous le header fixe.
 - [x] Empiler les champs de contact et masquer les liens sociaux latéraux sous 768 px.
@@ -35,6 +36,7 @@ Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et ses donné
 - [x] Aligner la documentation canonique sur le code au 2026-09-10.
 - [x] Externaliser le contenu des sections dans `json/site-data.json` et le rendre via `js/data.js`.
 - [x] Externaliser la configuration du formulaire dans `json/contact-form.json`.
+- [x] Aligner l'identité, le rôle DevOps et la localisation visibles sur `docs/Extra/Notes.md`, dans le HTML statique et les données JSON de contact.
 - [x] Envoyer le formulaire de contact en `POST` JSON vers un endpoint configurable, avec repli `mailto:`.
 - [x] Conserver le brouillon du formulaire et les envois échoués dans `localStorage`, puis les réémettre automatiquement.
 - [x] Ajouter un champ piège anti-spam au formulaire de contact.
@@ -52,7 +54,7 @@ Le PRD 1.2 repositionne le produit comme portfolio DevOps. Le site et ses donné
 - [ ] Publier les règles `robots.txt` à la racine de `patrickgagli.github.io` (ou d'un domaine personnalisé), si cette décision est retenue.
 - [ ] Soumettre le sitemap dans Google Search Console et consigner le résultat.
 - [x] Évaluer un canal de contact ne dépendant pas d'une application de messagerie locale.
-- [ ] Valider avec le propriétaire le public prioritaire, le rôle DevOps et la valeur apportée avant de modifier les contenus visibles.
+- [ ] Valider avec le propriétaire le public prioritaire et la valeur apportée au-delà du rôle DevOps indiqué dans les notes.
 - [ ] Inventorier et qualifier les compétences/outils selon des preuves confirmées; distinguer expérience professionnelle, projets personnels/formation et apprentissage.
 - [ ] Identifier les projets réels publiables et obtenir les autorisations requises.
 - [ ] Rédiger des études de cas avec contexte, contribution personnelle, approche, outils réellement utilisés, résultats vérifiables, limites et enseignements.
