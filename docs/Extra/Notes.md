@@ -27,9 +27,9 @@ Développeur DevOps titulaire d'un bachelier en informatique, avec une expérien
 
 ## Formation
 
-- Bachelier en informatique | ICC Bruxelles / EAFC Uccle
-- Formation en développement Full Stack | Bruxelles Formation
-- Python pour le Web avec Django | Bruxelles Formation
-- Administration Cloud Azure | Bruxelles Formation
-- Windows Server 2019 | Bruxelles Formation
-- DEUG Mathématiques | Université de Lomé
+- Bachelier en informatique
+- Formation en développement Full Stack 
+- Python pour le Web avec Django 
+- Administration Cloud Azure 
+- Windows Server 2019 
+- DEUG Mathématiques 
