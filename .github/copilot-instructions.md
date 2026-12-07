@@ -13,7 +13,7 @@
 - Alpine.js provides the hero typing effect.
 - Bootstrap Icons are used for interface icons; preserve the existing Bootstrap/jQuery/fullPage/Owl/Alpine patterns.
 - `json/site-data.json` supplies facts, services, skills, tools, contact details, and social links. `index.html` supplies the static fallback when JSON cannot be loaded.
-- `json/contact-form.json` supplies public client-side Web3Forms configuration. The form posts JSON, saves drafts and failed submissions in `localStorage`, retries queued submissions when connectivity returns, and falls back to `mailto:` when remote submission is not configured. Treat the access key as public configuration, never as a server secret or credential to document.
+- `json/contact-form.json` supplies public client-side Web3Forms configuration. The form posts JSON, saves drafts and retryable failures in `localStorage`, retries queued submissions on page load or when connectivity returns, and falls back to `mailto:` when remote submission is not configured. The access key is public configuration, not a server secret; never copy its value into documentation.
 - `js/cookie_consent.js` and `css/cookie_consent.css` are deferred experiments, not active features; do not document them as integrated without adding the required markup and server API.
 - Keep approved portfolio content synchronized between `json/site-data.json` and the static fallback in `index.html`.
 - The JSON social list is currently empty; generic social links remain in the static fallback and must not be presented as owner profiles.
@@ -27,7 +27,7 @@
 - Put responsive fixes in `css/responsive.css`. Mobile uses fullPage responsive mode below 768 px; account for the fixed header and normal-flow mobile footer.
 - Use local assets under `img/` where practical. Verify that every new local `src` or `href` target exists.
 - Do not load duplicate versions of libraries. Use Bootstrap Icons for interface icons.
-- When changing contact behavior, account for draft/queue storage, the honeypot, native validation, `mailto:` fallback, online retry, and accessible status messages. Do not claim delivery from HTTP 200 alone when the provider's business-success response has not been validated.
+- When changing contact behavior, account for draft/queue storage, the honeypot, native validation, `mailto:` fallback, retryable failures, and accessible status messages. The current code treats a request as accepted only when the HTTP response succeeds and its JSON contains `success: true`; provider acceptance does not guarantee email delivery. Keep the [Web3Forms guide](<../docs/Extra/Api Web3Forms.md>) aligned with implementation and avoid treating HTTP 200 alone as success.
 - Documentation is grouped under `docs/Analyse Conception/`, `docs/Agile Scrum/`, and `docs/Extra/`. Keep planning links aligned with the files that actually exist.
   - Product planning: `docs/Analyse Conception/PRD.md`, `docs/Analyse Conception/Tasks.md`, and `docs/Analyse Conception/Roadmap.md`.
   - Requirements and design: files under `docs/Analyse Conception/`.

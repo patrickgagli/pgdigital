@@ -76,23 +76,16 @@ After deployment, check that the canonical page and sitemap return HTTP 200, val
 
 ## Documentation
 
-- [Product Requirements Document](docs/PRD.md)
-- [Requirements analysis](docs/Analyse%20des%20besoins.md)
-- [Specifications](docs/Cahier%20des%20charges.md)
-- [Architecture](docs/Architecture.md)
-- [Business domains](docs/Domaines%20metier.md)
-- [UX/UI design](docs/UX-UI.md)
-- [Data and process modeling](docs/Mod%C3%A9lisation.md)
-- [Project structure](docs/Structure.md)
-- [Project tasks, audit findings, and validation status](docs/Tasks.md)
-- [Roadmap](docs/Roadmap.md)
-- [Web3Forms configuration guide](docs/Api%20Web3Forms.md)
-- [Google Search Console guide](docs/Google%20Search%20Console.md)
-- [Project notes](docs/Notes.md)
+Documentation is grouped by discipline:
+
+- **Product and design:** [PRD](docs/Analyse%20Conception/PRD.md), [requirements analysis](docs/Analyse%20Conception/Analyse%20des%20besoins.md), [specifications](docs/Analyse%20Conception/Cahier%20des%20charges.md), [UX/UI design](docs/Analyse%20Conception/UX-UI.md), [business domains](docs/Analyse%20Conception/Domaines%20metier.md), and [data and process modeling](docs/Analyse%20Conception/Mod%C3%A9lisation.md).
+- **Technical and project tracking:** [architecture](docs/Analyse%20Conception/Architecture.md), [project structure](docs/Analyse%20Conception/Structure.md), [tasks and audit findings](docs/Analyse%20Conception/Tasks.md), [audit](docs/Analyse%20Conception/Audit.md), and [product roadmap](docs/Analyse%20Conception/Roadmap.md).
+- **Agile planning:** [product backlog](docs/Agile%20Scrum/Scrum%20Product%20Backlog.md), [sprint backlog](docs/Agile%20Scrum/Scrum%20Sprint%20Backlog.md), [Agile roadmap](docs/Agile%20Scrum/Roadmap.md), [calendar](docs/Agile%20Scrum/Calendar.md), [daily scrum](docs/Agile%20Scrum/Daily%20Scrum.md), and [decisions](docs/Agile%20Scrum/Decisions.md).
+- **Reference guides:** [Web3Forms configuration](docs/Extra/Api%20Web3Forms.md), [Google Search Console](docs/Extra/Google%20Search%20Console.md), [project notes](docs/Extra/Notes.md), [commands](docs/Extra/Commands.md), and [Copilot notes](docs/Extra/Copilot.md).
 
 ## Current Limitations
 
-- The form has a configured external submission endpoint. Its response handling, retention, privacy notice, and production-provider terms still require validation; `mailto:` is a fallback when remote submission is unavailable, not proof that a message was sent.
+- The form has a configured external submission endpoint and only treats an HTTP-success response with a JSON `success: true` field as accepted. Retention, privacy notice, provider terms, and production behavior still require validation; provider acceptance is not proof of final email delivery. `mailto:` is a fallback when remote submission is unavailable.
 - Content changes must be mirrored in `json/site-data.json` and in the static fallback markup.
 - The JSON-driven social list is empty, but generic social links remain in the static HTML fallback and must be removed or replaced with owner-approved profiles.
 - The DevOps repositioning is not complete in the live content. Skills, services, and project case studies must be owner-validated and supported by evidence and publication permission before being presented as facts.

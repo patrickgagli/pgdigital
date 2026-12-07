@@ -7,8 +7,8 @@
 | Nom du projet | PGDigital — portfolio statique |
 | Commanditaire | Patrick G. |
 | Équipes propriétaires répertoriées | Product, Engineering et Design |
-| Date de mise à jour | 2026-11-22 |
-| Version | 1.1 |
+| Date de mise à jour | 2026-12-07 |
+| Version | 1.2 |
 | Auteur | Patrick G. |
 
 ## 1. Objectif et périmètre
@@ -65,7 +65,7 @@ Les documents disponibles ne permettent pas d’attribuer un responsable final (
 
 Les documents de référence ne précisent pas d’instance de gouvernance, de cadence de réunion, de canal officiel, de processus d’escalade ni de décideur par domaine. Ces éléments restent à définir par les équipes propriétaires.
 
-La documentation est centralisée directement sous `docs/`, sans sous-dossiers par discipline. Le PRD, le suivi des tâches (qui inclut les constats d’audit) et la roadmap sont les références actuelles de planification; aucun fichier séparé de backlog Scrum ou d’audit n’est présent. Les décisions, validations et changements importants devraient être consignés dans les documents concernés et reflétés dans les documents techniques lorsqu’ils modifient le fonctionnement du site.
+La documentation est répartie entre `docs/Analyse Conception/`, `docs/Agile Scrum/` et `docs/Extra/`. Le PRD, le suivi des tâches et les roadmaps sont les références de planification; un audit, des backlogs Scrum et des décisions disposent également de documents dédiés. Les décisions, validations et changements importants devraient être consignés dans les documents concernés et reflétés dans les documents techniques lorsqu'ils modifient le fonctionnement du site.
 
 | Sujet à définir | État |
 | --- | --- |
@@ -113,10 +113,13 @@ Bootstrap, fullPage.js, Owl Carousel, jQuery, jquery.inview, scrolloverflow et A
 | Espace | Usage connu | Remarque |
 | --- | --- | --- |
 | Dépôt du projet | Code du site, ressources et documentation. | Hébergement du dépôt et règles d’accès à confirmer. |
-| `docs/PRD.md` | Objectifs produit, exigences et critères d’acceptation. | Document de travail; validation formelle à confirmer. |
-| `docs/Tasks.md` | État observable, tâches ouvertes, constats d’audit et vérifications réalisées. | Actualiser lors des changements importants. |
-| `docs/Roadmap.md` | Phases et initiatives proposées, sans calendrier approuvé. | Revalider selon l’état des tâches et les décisions du propriétaire. |
-| `docs/` | Analyses, architecture, conception, guides et notes du projet. | Les documents sont actuellement à plat dans ce dossier. |
+| `docs/Analyse Conception/PRD.md` | Objectifs produit, exigences et critères d'acceptation. | Document de travail; validation formelle à confirmer. |
+| `docs/Analyse Conception/Tasks.md` | État observable, tâches ouvertes, constats d'audit et vérifications réalisées. | Actualiser lors des changements importants. |
+| `docs/Analyse Conception/Audit.md` | Constats et suivi de l'audit du projet. | Distinguer les constats datés de l'état actuel du code. |
+| `docs/Analyse Conception/Roadmap.md` | Phases et initiatives proposées, sans calendrier approuvé. | Revalider selon l'état des tâches et les décisions du propriétaire. |
+| `docs/Agile Scrum/` | Backlogs, calendrier, comptes rendus et décisions Agile. | Documents de suivi, sans présumer d'un processus actif. |
+| `docs/Extra/` | Guides d'intégration, d'exploitation et notes de référence. | Mettre à jour avec les comportements et configurations actifs. |
+| `docs/` | Documentation de conception, planification et référence, regroupée par discipline. | Voir les trois sous-dossiers ci-dessus. |
 | GitHub Pages | Publication prévue du site statique. | Procédure exacte et responsable de publication à confirmer. |
 
 ## 9. Arborescence du projet
@@ -149,19 +152,36 @@ pgdigital/
 │   └── random/
 ├── fonts/
 └── docs/
-    ├── Analyse des besoins.md
-    ├── Api Web3Forms.md
-    ├── Architecture.md
-    ├── Cahier des charges.md
-    ├── Domaines metier.md
-    ├── Google Search Console.md
-    ├── Modélisation.md
-    ├── Notes.md
-    ├── PRD.md
-    ├── Roadmap.md
-    ├── Structure.md
-    ├── Tasks.md
-    └── UX-UI.md
+    ├── Analyse Conception/
+    │   ├── Analyse des besoins.md
+    │   ├── Architecture.md
+    │   ├── Audit.md
+    │   ├── Cahier des charges.md
+    │   ├── Domaines metier.md
+    │   ├── GED.md
+    │   ├── Labo.md
+    │   ├── Matrice.md
+    │   ├── Meetings.md
+    │   ├── Modélisation.md
+    │   ├── PRD.md
+    │   ├── Roadmap.md
+    │   ├── Structure.md
+    │   ├── Tasks.md
+    │   ├── UX-UI.md
+    │   └── Workflow.md
+    ├── Agile Scrum/
+    │   ├── Calendar.md
+    │   ├── Daily Scrum.md
+    │   ├── Decisions.md
+    │   ├── Roadmap.md
+    │   ├── Scrum Product Backlog.md
+    │   └── Scrum Sprint Backlog.md
+    └── Extra/
+        ├── Api Web3Forms.md
+        ├── Commands.md
+        ├── Copilot.md
+        ├── Google Search Console.md
+        └── Notes.md
 ```
 
 Les fichiers listés correspondent à l’organisation actuelle du dépôt; mettre à jour cette arborescence et les liens concernés si la documentation est déplacée ou renommée.
@@ -207,3 +227,4 @@ Les fichiers listés correspondent à l’organisation actuelle du dépôt; mett
 | --- | --- | --- | --- |
 | 1.0 | 2026-10-20 | Patrick G. |  |
 | 1.1 | 2026-11-22 | Copilot | Mise à jour de l’arborescence et des références de documentation selon les fichiers présents dans `docs/`. |
+| 1.2 | 2026-12-07 | Copilot | Correction des chemins et de la description des groupes de documentation. |
